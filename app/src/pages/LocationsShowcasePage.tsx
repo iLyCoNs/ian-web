@@ -310,8 +310,14 @@ export function LocationsShowcasePage({
       className="locations-fullscreen"
       data-hover-text="Click & Hold"
     >
-      {/* Background image fallback + Three.js WebGL shader overlay */}
+      {/* Ambient blurred fill (mobile 9:16 cinema backdrop) + sharp centered image + desktop Three.js shader */}
       <div className="locations-fullscreen__bg" data-hover-text="Click & Hold">
+        <img
+          src={withBase(activeItem.image)}
+          alt=""
+          aria-hidden="true"
+          className="locations-fullscreen__bg-ambient"
+        />
         <img
           src={withBase(activeItem.image)}
           alt={`${activeItem.title} — SHOTBYDOLCEE`}
