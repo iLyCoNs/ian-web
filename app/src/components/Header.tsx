@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { siteConfig } from '../config/siteConfig';
 import type { LanguageCode, RouteKey } from '../types';
 import { routeToUrl } from '../utils/paths';
@@ -22,6 +22,14 @@ export function Header({
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleLink = (e: React.MouseEvent<HTMLElement>, route: RouteKey) => {
     e.preventDefault();
@@ -62,7 +70,7 @@ export function Header({
 
   return (
     <>
-      <header className={`site-header ${isLightHeader ? 'is-light-page' : ''}`}>
+      <header className={`site-header ${isLightHeader ? 'is-light-page' : ''} ${scrolled ? 'is-scrolled' : ''}`.trim()}>
         <a
           href={routeToUrl('home')}
           className="site-header__logo-link"

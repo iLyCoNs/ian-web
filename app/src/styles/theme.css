@@ -148,10 +148,24 @@ a {
   z-index: 60;
   pointer-events: none;
   color: #ffffff;
+  transition: background-color 0.28s ease, backdrop-filter 0.28s ease;
 }
 
 .site-header.is-light-page {
   color: #000000;
+}
+
+.site-header.is-scrolled {
+  height: 62px;
+  background: rgba(12, 14, 14, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.site-header.is-light-page.is-scrolled {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .site-header > * {

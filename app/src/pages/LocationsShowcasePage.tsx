@@ -68,7 +68,7 @@ export function LocationsShowcasePage({
   // Build circular buffer so left/center/right synchronized tracks never run out of slides
   const { repeatedSlides, anchorOffset } = useMemo(() => {
     const n = Math.max(filteredItems.length, 1);
-    const copies = 5;
+    const copies = n < 6 ? 5 : 3;
     const list: { item: PortfolioItem; originalIndex: number; key: string }[] = [];
     for (let c = 0; c < copies; c++) {
       for (let i = 0; i < n; i++) {
@@ -76,7 +76,7 @@ export function LocationsShowcasePage({
         list.push({ item, originalIndex: i, key: `${c}-${item.id}-${i}` });
       }
     }
-    return { repeatedSlides: list, anchorOffset: 2 * n };
+    return { repeatedSlides: list, anchorOffset: Math.floor(copies / 2) * n };
   }, [filteredItems]);
 
   const changeViewMode = (mode: ViewMode) => {
@@ -315,6 +315,7 @@ export function LocationsShowcasePage({
           src={withBase(activeItem.image)}
           alt={`${activeItem.title} — IAN PRODUCTION`}
           className="locations-fullscreen__bg-img"
+          fetchPriority="high"
         />
         <ThreeBackdropCanvas
           imagePath={activeItem.image}

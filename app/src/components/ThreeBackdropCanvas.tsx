@@ -20,6 +20,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uTexCurrent;
   uniform sampler2D uTexPrev;
   uniform float uMix;
+  uniform float uLoaded;
   uniform float uTime;
   uniform vec2 uMouse;
   uniform vec2 uResolution;
@@ -41,10 +42,17 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 
   void main() {
-    vec2 parallax = (uMouse - 0.5) * 0.018;
+    if (uLoaded < 0.01) {
+      gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
+      return;
+    }
+
+    vec2 parallax = (uMouse - 0.5) * 0.012;
     vec2 uvBase = coverUv(vUv, uResolution, uImageSize) + parallax;
 
-    float shift = 0.0022 + length(uMouse - 0.5) * 0.0032 + uIsVideo * (0.0008 * sin(uTime * 1.6));
+    // Subtle crisp optical edge shimmer (never blurs the center frame)
+    float edgeDist = distance(vUv, vec2(0.5));
+    float shift = (0.00035 + length(uMouse - 0.5) * 0.0009 + uIsVideo * (0.00035 * sin(uTime * 1.5))) * smoothstep(0.15, 0.85, edgeDist);
 
     vec4 prevR = texture2D(uTexPrev, uvBase + vec2(shift, 0.0));
     vec4 prevG = texture2D(uTexPrev, uvBase);
@@ -58,11 +66,10 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     vec3 blended = mix(colPrev, colCurr, uMix);
 
-    // Subtle film grain + reference brightness(0.5) cinema mood
-    float grain = (hashGrain(vUv * uResolution * 0.35 + fract(uTime) * 60.0) - 0.5) * 0.045;
-    vec3 finalCol = clamp(blended * 0.54 + grain, 0.0, 1.0);
+    float grain = (hashGrain(vUv * uResolution * 0.35 + fract(uTime) * 60.0) - 0.5) * 0.028;
+    vec3 finalCol = clamp(blended * 0.52 + grain, 0.0, 1.0);
 
-    gl_FragColor = vec4(finalCol, 1.0);
+    gl_FragColor = vec4(finalCol, uLoaded);
   }
 `;
 
@@ -112,6 +119,7 @@ export function ThreeBackdropCanvas({ imagePath, isVideoSlide = false }: ThreeBa
         uTexCurrent: { value: fallbackTex },
         uTexPrev: { value: fallbackTex },
         uMix: { value: 1 },
+        uLoaded: { value: 0 },
         uTime: { value: 0 },
         uMouse: { value: new THREE.Vector2(0.5, 0.5) },
         uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
@@ -183,13 +191,15 @@ export function ThreeBackdropCanvas({ imagePath, isVideoSlide = false }: ThreeBa
     state.currentUrl = fullUrl;
 
     const applyTexture = (tex: THREE.Texture) => {
-      material.uniforms.uTexPrev.value = material.uniforms.uTexCurrent.value;
+      const wasLoaded = material.uniforms.uLoaded.value > 0;
+      material.uniforms.uTexPrev.value = wasLoaded ? material.uniforms.uTexCurrent.value : tex;
       material.uniforms.uTexCurrent.value = tex;
       const img = tex.image as { width?: number; height?: number } | undefined;
       if (img?.width && img?.height) {
         material.uniforms.uImageSize.value.set(img.width, img.height);
       }
-      material.uniforms.uMix.value = 0;
+      material.uniforms.uLoaded.value = 1;
+      material.uniforms.uMix.value = wasLoaded ? 0 : 1;
     };
 
     const cached = state.textures.get(fullUrl);
