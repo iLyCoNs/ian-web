@@ -266,8 +266,8 @@ export function LocationsShowcasePage({
 
         <h1 className="sr-only">
           {lang === 'es'
-            ? 'IAN PRODUCTION — Galería de Videoclips y Fotografía Urbana en Chile'
-            : 'IAN PRODUCTION — Music Video & Urban Photography Gallery Chile'}
+            ? 'SHOTBYDOLCEE — Photography & Visual Production Chile'
+            : 'SHOTBYDOLCEE — Photography & Visual Production Chile'}
         </h1>
 
         <div className="bento-grid" ref={galleryGridRef}>
@@ -314,7 +314,7 @@ export function LocationsShowcasePage({
       <div className="locations-fullscreen__bg" data-hover-text="Click & Hold">
         <img
           src={withBase(activeItem.image)}
-          alt={`${activeItem.title} — IAN PRODUCTION`}
+          alt={`${activeItem.title} — SHOTBYDOLCEE`}
           className="locations-fullscreen__bg-img"
           fetchPriority="high"
         />

@@ -15,7 +15,7 @@ export function AboutPage({ lang, onNavigate }: AboutPageProps) {
       <div style={{ marginBottom: 32, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
         <div>
           <div style={{ fontSize: 11, fontWeight: 700, color: '#ff2c7d', marginBottom: 8 }}>
-            [ {siteConfig.brand.fullName} × @{siteConfig.brand.collective} · CEO {siteConfig.brand.ceoHandle.toUpperCase()} ]
+            [ {siteConfig.brand.fullName} · {siteConfig.brand.subtitle.toUpperCase()} · CEO {siteConfig.brand.ceoHandle.toUpperCase()} ]
           </div>
           <h1 className="typography-heading-bold">
             {lang === 'es' ? 'VISIÓN' : 'ARTIST'}
@@ -28,8 +28,8 @@ export function AboutPage({ lang, onNavigate }: AboutPageProps) {
           <SbdEmblem size={68} />
           <div style={{ fontSize: 11, fontWeight: 700, lineHeight: 1.35, textTransform: 'uppercase' }}>
             <div style={{ color: '#3ffbbf' }}>@SHOTBYDOLCEE</div>
-            <div style={{ opacity: 0.85 }}>{siteConfig.brand.city}</div>
-            <div style={{ opacity: 0.72 }}>CEO: {siteConfig.brand.ceoHandle}</div>
+            <div style={{ opacity: 0.92 }}>PHOTOGRAPHY &amp; VISUAL PRODUCTION</div>
+            <div style={{ opacity: 0.78 }}>{siteConfig.brand.city}</div>
           </div>
         </div>
       </div>
@@ -38,7 +38,7 @@ export function AboutPage({ lang, onNavigate }: AboutPageProps) {
         <div style={{ border: '1px solid rgba(255,255,255,0.18)', overflow: 'hidden' }}>
           <img
             src={withBase('media/urban-04.jpg')}
-            alt="IAN PRODUCTION × ShotByDolcee — Set Audiovisual A.V.N. Session en Chile"
+            alt="SHOTBYDOLCEE — Photography & Visual Production · Set A.V.N. Session en Chile"
             style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
           />
         </div>

@@ -8,65 +8,65 @@ const baseUrl = 'https://ilycons.github.io/ian-web';
 const routes = [
   {
     slug: '',
-    title: 'IAN PRODUCTION × ShotByDolcee — Videoclips & Fotografía Urbana en Chile',
+    title: 'SHOTBYDOLCEE — Photography & Visual Production',
     description:
-      'Photography & Visual Production (@shotbydolcee). Videoclips 4K, A.V.N. Session, fotografía urbana, cover arts y agendamientos desde Puerto Montt y Los Lagos para todo Chile.',
+      'SHOTBYDOLCEE (@shotbydolcee): Photography & Visual Production. Videoclips 4K, A.V.N. Session, fotografía urbana, cover arts y agendamientos desde Puerto Montt y Los Lagos para todo Chile.',
     priority: '1.0',
   },
   {
     slug: 'portafolio',
-    title: 'Portafolio Audiovisual | IAN PRODUCTION — Videoclips y Fotografía Urbana',
+    title: 'Portafolio Audiovisual | SHOTBYDOLCEE — Photography & Visual Production',
     description:
-      'Explora el portafolio de videoclips, visualizers y sesiones fotográficas para artistas del género urbano chileno.',
+      'Explora el portafolio de videoclips, A.V.N. Sessions y sesiones fotográficas de SHOTBYDOLCEE para artistas del género urbano chileno.',
     priority: '0.9',
   },
   {
     slug: 'videoclips',
-    title: 'Videoclips Urbanos 4K | IAN PRODUCTION — Dirección y Cinematografía Chile',
+    title: 'Videoclips & A.V.N. Session | SHOTBYDOLCEE — Photography & Visual Production',
     description:
-      'Dirección cinematográfica, dirección de fotografía, color grading y realización integral de videoclips urbanos, trap y reggaetón en Chile.',
+      'Dirección cinematográfica, sesiones en vivo A.V.N., color grading y realización integral de videoclips urbanos en Chile por SHOTBYDOLCEE.',
     priority: '0.9',
   },
   {
     slug: 'fotografia',
-    title: 'Fotografía Urbana y Cover Arts | IAN PRODUCTION Chile',
+    title: 'Fotografía Urbana y Cover Arts | SHOTBYDOLCEE — Photography & Visual Production',
     description:
-      'Fotografía editorial para portadas de discos, press kits, sesiones de estudio con geles, shows en vivo y dirección de arte urbano.',
+      'Fotografía editorial para portadas de discos, press kits, sesiones nocturnas con flash, shows en vivo y dirección de arte urbano.',
     priority: '0.9',
   },
   {
     slug: 'locaciones',
-    title: 'Locaciones y Sets en Chile | IAN PRODUCTION',
+    title: 'Locaciones y Sets en Chile | SHOTBYDOLCEE — Photography & Visual Production',
     description:
-      'Catálogo curado de locaciones cinematográficas en Santiago, Valparaíso, Norte y sets de estudio para videoclips y sesiones urbanas.',
+      'Catálogo curado de locaciones y sets en Puerto Montt, Región de Los Lagos, Santiago y regiones para videoclips y sesiones urbanas.',
     priority: '0.8',
   },
   {
     slug: 'servicios',
-    title: 'Servicios y Packs de Rodaje | IAN PRODUCTION Chile',
+    title: 'Servicios y Packs de Rodaje | SHOTBYDOLCEE — Photography & Visual Production',
     description:
-      'Packs profesionales de videoclips, visualizers, sesiones fotográficas y cobertura de shows en vivo con presupuesto en menos de 24 horas.',
+      'Packs profesionales de videoclips, A.V.N. Sessions, sesiones fotográficas y cobertura de shows en vivo por SHOTBYDOLCEE.',
     priority: '0.8',
   },
   {
     slug: 'sobre-mi',
-    title: 'Sobre IAN PRODUCTION | Filmmaker y Fotógrafo Urbano Chile',
+    title: 'Sobre SHOTBYDOLCEE — Photography & Visual Production Chile',
     description:
-      'Conoce la visión, equipamiento cinematográfico y trayectoria de IAN PRODUCTION en la escena musical urbana chilena.',
+      'Conoce la visión, el proyecto A.V.N. Session y los artistas junto a SHOTBYDOLCEE (@shotbydolcee) desde Puerto Montt para todo Chile.',
     priority: '0.7',
   },
   {
     slug: 'agendar',
-    title: 'Agendar Rodaje o Sesión | IAN PRODUCTION Chile',
+    title: 'Agendar Rodaje o Sesión | SHOTBYDOLCEE — Photography & Visual Production',
     description:
-      'Reserva fecha para tu próximo videoclip, visualizer o sesión fotográfica urbana en Chile. Cotización directa y rápida.',
+      'Reserva fecha con SHOTBYDOLCEE para tu próximo videoclip, A.V.N. Session o sesión fotográfica urbana en Chile.',
     priority: '0.9',
   },
   {
     slug: 'contacto',
-    title: 'Contacto Directo | IAN PRODUCTION — Santiago, Chile',
+    title: 'Contacto Directo | SHOTBYDOLCEE — Photography & Visual Production',
     description:
-      'Contacta directamente a IAN PRODUCTION por WhatsApp, correo electrónico o redes sociales para producir tu próximo lanzamiento.',
+      'Contacta directamente a SHOTBYDOLCEE (@shotbydolcee) por DM de Instagram, WhatsApp, correo electrónico o redes sociales.',
     priority: '0.8',
   },
 ];
@@ -80,7 +80,7 @@ const baseHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
 function buildRouteHtml(html, route) {
   const canonical = route.slug ? `${baseUrl}/${route.slug}/` : `${baseUrl}/`;
-  let out = html
+  return html
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${route.title}</title>`)
     .replace(
       /<meta name="description" content="[^"]*"\s*\/?>/,
@@ -110,8 +110,6 @@ function buildRouteHtml(html, route) {
       /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
       `<meta name="twitter:description" content="${route.description}" />`
     );
-
-  return out;
 }
 
 for (const route of routes) {
@@ -125,7 +123,6 @@ for (const route of routes) {
   }
 }
 
-// 404 fallback that boots the SPA cleanly on unknown subpaths
 fs.writeFileSync(path.join(rootDir, '404.html'), baseHtml, 'utf8');
 
 const today = new Date().toISOString().slice(0, 10);
@@ -147,7 +144,6 @@ ${routes
 
 fs.writeFileSync(path.join(rootDir, 'sitemap.xml'), sitemap, 'utf8');
 
-// Verify all generated HTML routes and referenced /ian-web/ assets exist on disk
 let verifyOk = true;
 for (const route of routes) {
   const htmlFile = route.slug

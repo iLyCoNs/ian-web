@@ -2,7 +2,7 @@ import type { PortfolioItem, ServicePackage } from '../types';
 
 /**
  * ============================================================================
- * CATÁLOGO OFICIAL — IAN PRODUCTION × @SHOTBYDOLCEE
+ * CATÁLOGO OFICIAL — SHOTBYDOLCEE · Photography & Visual Production
  * ============================================================================
  * Incluye los videoclips y sesiones reales publicados en YouTube (@shotbydolcee)
  * y las series fotográficas / producciones documentadas en Instagram (@shotbydolcee).
@@ -25,8 +25,8 @@ export const portfolioItems: PortfolioItem[] = [
     formatTag: 'A.V.N. SESSION · YOUTUBE 4K',
     cameraSpec: 'ESTUDIO OSCURO · RIM LIGHT AZUL · CONDENSADOR',
     credits: {
-      direction: 'SHOT BY DOLCEE (IAN PRODUCTION)',
-      dop: 'SHOT BY DOLCEE',
+      direction: 'SHOTBYDOLCEE',
+      dop: 'SHOTBYDOLCEE',
       colorOrRetouch: 'STUDIO DARK LOOK',
     },
     descriptionEs:
@@ -48,8 +48,8 @@ export const portfolioItems: PortfolioItem[] = [
     formatTag: 'VIDEOCLIP / REEL · #SDG #04',
     cameraSpec: 'ARQUITECTURA NOCTURNA · MONOCROMO & ROJO',
     credits: {
-      direction: 'SHOT BY DOLCEE (IAN PRODUCTION)',
-      dop: 'SHOT BY DOLCEE',
+      direction: 'SHOTBYDOLCEE',
+      dop: 'SHOTBYDOLCEE',
       colorOrRetouch: 'PROD. @ambizione1',
     },
     descriptionEs:

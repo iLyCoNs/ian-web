@@ -3,7 +3,7 @@ import { siteConfig } from '../config/siteConfig';
 import type { LanguageCode, RouteKey } from '../types';
 import { routeToUrl } from '../utils/paths';
 import { BracketButton } from './BracketButton';
-import { IanLogo } from './IanLogo';
+import { BrandLogo } from './BrandLogo';
 import { SbdEmblem } from './SbdEmblem';
 
 interface HeaderProps {
@@ -79,7 +79,7 @@ export function Header({
           onClick={(e) => handleLink(e, 'home')}
         >
           <SbdEmblem size={34} className="site-header__sbd-badge" />
-          <IanLogo />
+          <BrandLogo />
         </a>
 
         <nav className="site-header__nav" aria-label="Navegación principal">
@@ -175,8 +175,13 @@ export function Header({
 
       <div className={`mobile-menu ${mobileOpen ? 'is-open' : ''}`} aria-hidden={!mobileOpen}>
         <div className="mobile-menu__top">
-          <a href={routeToUrl('home')} onClick={(e) => handleLink(e, 'home')}>
-            <IanLogo />
+          <a
+            href={routeToUrl('home')}
+            onClick={(e) => handleLink(e, 'home')}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}
+          >
+            <SbdEmblem size={32} />
+            <BrandLogo />
           </a>
           <BracketButton label={lang === 'es' ? 'CERRAR' : 'CLOSE'} onClick={() => setMobileOpen(false)} />
         </div>

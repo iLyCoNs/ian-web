@@ -46,7 +46,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
       <div className="contact-content" style={{ marginTop: 28 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 460 }}>
           <div className="typography-sub-heading-uppercase" style={{ fontSize: 13 }}>
-            {siteConfig.brand.fullName} × @{siteConfig.brand.collective}
+            {siteConfig.brand.fullName} — {siteConfig.brand.subtitle.toUpperCase()}
             <br />
             {lang === 'es' ? 'VISUALES ENFOCADOS EN EL ' : 'ARTIST-FOCUSED '}
             <span className="typography-body-light">

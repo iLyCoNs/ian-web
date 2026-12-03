@@ -97,7 +97,7 @@ export function ServicesBookingPage({
     <main className="editorial-page">
       <div style={{ marginBottom: 32 }}>
         <div style={{ fontSize: 11, fontWeight: 700, color: '#3ffbbf', marginBottom: 8 }}>
-          [ {mode === 'servicios' ? (lang === 'es' ? 'SERVICIOS AUDIOVISUALES' : 'PRODUCTION PACKAGES') : (lang === 'es' ? 'AGENDA TU RODAJE O SESIÓN' : 'BOOK YOUR SHOOT')} ]
+          [ {siteConfig.brand.fullName} · {siteConfig.brand.subtitle.toUpperCase()} · {mode === 'servicios' ? (lang === 'es' ? 'PACKS DE PRODUCCIÓN' : 'PRODUCTION PACKAGES') : (lang === 'es' ? 'AGENDA TU RODAJE O SESIÓN' : 'BOOK YOUR SHOOT')} ]
         </div>
         <h1 className="typography-heading-bold">
           {mode === 'servicios'

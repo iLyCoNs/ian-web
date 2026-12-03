@@ -14,40 +14,40 @@ import { resolveRouteFromLocation, routeToUrl } from './utils/paths';
 
 const ROUTE_TITLES: Record<RouteKey, { es: string; en: string }> = {
   home: {
-    es: 'IAN PRODUCTION × ShotByDolcee — Videoclips & Fotografía Urbana en Chile',
-    en: 'IAN PRODUCTION × ShotByDolcee — Urban Music Videos & Photography Chile',
+    es: 'SHOTBYDOLCEE — Photography & Visual Production',
+    en: 'SHOTBYDOLCEE — Photography & Visual Production',
   },
   locaciones: {
-    es: 'Locaciones y Sets en Chile | IAN PRODUCTION × @shotbydolcee',
-    en: 'Locations & Sets in Chile | IAN PRODUCTION × @shotbydolcee',
+    es: 'Locaciones y Sets en Chile | SHOTBYDOLCEE Photography & Visual Production',
+    en: 'Locations & Sets in Chile | SHOTBYDOLCEE Photography & Visual Production',
   },
   portafolio: {
-    es: 'Portafolio A.V.N. Session & Foto | IAN PRODUCTION × @shotbydolcee',
-    en: 'Portfolio A.V.N. Session & Photo | IAN PRODUCTION × @shotbydolcee',
+    es: 'Portafolio A.V.N. Session & Foto | SHOTBYDOLCEE Photography & Visual Production',
+    en: 'Portfolio A.V.N. Session & Photo | SHOTBYDOLCEE Photography & Visual Production',
   },
   videoclips: {
-    es: 'Videoclips & A.V.N. Session | IAN PRODUCTION × @shotbydolcee',
-    en: 'Music Videos & A.V.N. Session | IAN PRODUCTION × @shotbydolcee',
+    es: 'Videoclips & A.V.N. Session | SHOTBYDOLCEE Photography & Visual Production',
+    en: 'Music Videos & A.V.N. Session | SHOTBYDOLCEE Photography & Visual Production',
   },
   fotografia: {
-    es: 'Fotografía Urbana y Cover Arts | IAN PRODUCTION × @shotbydolcee',
-    en: 'Urban Photography & Cover Art | IAN PRODUCTION × @shotbydolcee',
+    es: 'Fotografía Urbana y Cover Arts | SHOTBYDOLCEE Photography & Visual Production',
+    en: 'Urban Photography & Cover Art | SHOTBYDOLCEE Photography & Visual Production',
   },
   servicios: {
-    es: 'Servicios y Packs de Rodaje | IAN PRODUCTION × @shotbydolcee',
-    en: 'Production Services & Packages | IAN PRODUCTION × @shotbydolcee',
+    es: 'Servicios y Packs de Rodaje | SHOTBYDOLCEE Photography & Visual Production',
+    en: 'Production Services & Packages | SHOTBYDOLCEE Photography & Visual Production',
   },
   'sobre-mi': {
-    es: 'Sobre ShotByDolcee | IAN PRODUCTION Puerto Montt & Chile',
-    en: 'About ShotByDolcee | IAN PRODUCTION Puerto Montt & Chile',
+    es: 'Sobre SHOTBYDOLCEE | Photography & Visual Production — Puerto Montt & Chile',
+    en: 'About SHOTBYDOLCEE | Photography & Visual Production — Puerto Montt & Chile',
   },
   agendar: {
-    es: 'Agendar Rodaje o Sesión | IAN PRODUCTION × @shotbydolcee',
-    en: 'Book a Shoot or Session | IAN PRODUCTION × @shotbydolcee',
+    es: 'Agendar Rodaje o Sesión | SHOTBYDOLCEE Photography & Visual Production',
+    en: 'Book a Shoot or Session | SHOTBYDOLCEE Photography & Visual Production',
   },
   contacto: {
-    es: 'Contacto Directo @shotbydolcee | IAN PRODUCTION — Puerto Montt, Chile',
-    en: 'Contact @shotbydolcee | IAN PRODUCTION — Puerto Montt, Chile',
+    es: 'Contacto Directo | SHOTBYDOLCEE Photography & Visual Production',
+    en: 'Contact | SHOTBYDOLCEE Photography & Visual Production',
   },
 };
 

@@ -1,8 +1,8 @@
 /**
  * ============================================================================
- * CONFIGURACIÓN MAESTRA DE IAN PRODUCTION × SHOTBYDOLCEE
+ * CONFIGURACIÓN MAESTRA DE SHOTBYDOLCEE — Photography & Visual Production
  * ============================================================================
- * Integrado con los canales públicos reales de @shotbydolcee (CEO: @nene.dolcee).
+ * Canales oficiales de @shotbydolcee (CEO: @nene.dolcee).
  * Edita este archivo cuando quieras agregar correo propio o número de WhatsApp real.
  * ============================================================================
  */
@@ -22,11 +22,12 @@ export interface StudioLocationInfo {
 
 export const siteConfig = {
   brand: {
-    monogram: 'IAN',
-    wordmark: 'PRODUCTION',
-    fullName: 'IAN PRODUCTION',
+    monogram: 'SBD',
+    wordmark: 'PHOTOGRAPHY & VISUAL PRODUCTION',
+    fullName: 'SHOTBYDOLCEE',
+    subtitle: 'Photography & Visual Production',
     collective: 'SHOTBYDOLCEE',
-    directorName: 'Ian (ShotByDolcee)',
+    directorName: 'ShotByDolcee',
     ceoHandle: '@nene.dolcee',
     igHandle: '@shotbydolcee',
     roleEs: 'Photography & Visual Production · Artist-Focused Visuals',
@@ -38,12 +39,11 @@ export const siteConfig = {
 
   seo: {
     siteUrl: 'https://ilycons.github.io/ian-web',
-    ogImage: 'media/urban-01.jpg',
+    ogImage: 'media/urban-02.jpg',
     locale: 'es_CL',
   },
 
   contact: {
-    // Reemplazar cuando tengan correo comercial propio y WhatsApp definitivo
     primaryEmail: 'booking@shotbydolcee.cl',
     bookingEmail: 'booking@shotbydolcee.cl',
     whatsappNumber: '56900000000',
@@ -100,7 +100,6 @@ export const siteConfig = {
     },
   ] as SocialChannel[],
 
-  // Artistas, sesiones y proyectos reales documentados en @shotbydolcee
   featuredCredits: [
     'A.V.N. SESSION',
     '@moby.og',
