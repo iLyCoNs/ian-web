@@ -1,0 +1,16 @@
+{
+  "name": "IAN PRODUCTION — Videoclips & Fotografía Urbana Chile",
+  "short_name": "IAN PRODUCTION",
+  "description": "Dirección audiovisual, videoclips y fotografía editorial para el género urbano en Chile.",
+  "start_url": "/ian-web/",
+  "display": "standalone",
+  "background_color": "#0c0e0e",
+  "theme_color": "#ff004d",
+  "icons": [
+    {
+      "src": "/ian-web/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
