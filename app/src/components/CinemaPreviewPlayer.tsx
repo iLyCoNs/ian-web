@@ -37,12 +37,20 @@ export function CinemaPreviewPlayer({ item, mode, lang }: CinemaPreviewPlayerPro
   // 2. Video real publicado en YouTube (@shotbydolcee) dentro del Lightbox
   if (item.kind === 'video' && item.embedUrl && mode === 'lightbox') {
     return (
-      <iframe
-        src={item.embedUrl}
-        title={item.title}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-      />
+      <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+        <PortfolioImage
+          item={item}
+          loading="eager"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.45 }}
+        />
+        <iframe
+          src={item.embedUrl}
+          title={item.title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          style={{ position: 'relative', zIndex: 1, width: '100%', height: '100%', border: 0 }}
+        />
+      </div>
     );
   }
 
