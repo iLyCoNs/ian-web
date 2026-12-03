@@ -14,40 +14,40 @@ import { resolveRouteFromLocation, routeToUrl } from './utils/paths';
 
 const ROUTE_TITLES: Record<RouteKey, { es: string; en: string }> = {
   home: {
-    es: 'IAN PRODUCTION — Videoclips & Fotografía Urbana en Chile',
-    en: 'IAN PRODUCTION — Urban Music Videos & Photography Chile',
+    es: 'IAN PRODUCTION × ShotByDolcee — Videoclips & Fotografía Urbana en Chile',
+    en: 'IAN PRODUCTION × ShotByDolcee — Urban Music Videos & Photography Chile',
   },
   locaciones: {
-    es: 'Locaciones y Sets en Chile | IAN PRODUCTION',
-    en: 'Locations & Sets in Chile | IAN PRODUCTION',
+    es: 'Locaciones y Sets en Chile | IAN PRODUCTION × @shotbydolcee',
+    en: 'Locations & Sets in Chile | IAN PRODUCTION × @shotbydolcee',
   },
   portafolio: {
-    es: 'Portafolio Audiovisual | IAN PRODUCTION',
-    en: 'Portfolio | IAN PRODUCTION',
+    es: 'Portafolio A.V.N. Session & Foto | IAN PRODUCTION × @shotbydolcee',
+    en: 'Portfolio A.V.N. Session & Photo | IAN PRODUCTION × @shotbydolcee',
   },
   videoclips: {
-    es: 'Videoclips Urbanos 4K | IAN PRODUCTION Chile',
-    en: 'Urban Music Videos 4K | IAN PRODUCTION Chile',
+    es: 'Videoclips & A.V.N. Session | IAN PRODUCTION × @shotbydolcee',
+    en: 'Music Videos & A.V.N. Session | IAN PRODUCTION × @shotbydolcee',
   },
   fotografia: {
-    es: 'Fotografía Urbana y Cover Arts | IAN PRODUCTION Chile',
-    en: 'Urban Photography & Cover Art | IAN PRODUCTION Chile',
+    es: 'Fotografía Urbana y Cover Arts | IAN PRODUCTION × @shotbydolcee',
+    en: 'Urban Photography & Cover Art | IAN PRODUCTION × @shotbydolcee',
   },
   servicios: {
-    es: 'Servicios y Packs de Rodaje | IAN PRODUCTION Chile',
-    en: 'Production Services & Packages | IAN PRODUCTION Chile',
+    es: 'Servicios y Packs de Rodaje | IAN PRODUCTION × @shotbydolcee',
+    en: 'Production Services & Packages | IAN PRODUCTION × @shotbydolcee',
   },
   'sobre-mi': {
-    es: 'Sobre IAN PRODUCTION | Filmmaker y Fotógrafo Urbano Chile',
-    en: 'About IAN PRODUCTION | Director & Photographer Chile',
+    es: 'Sobre ShotByDolcee | IAN PRODUCTION Puerto Montt & Chile',
+    en: 'About ShotByDolcee | IAN PRODUCTION Puerto Montt & Chile',
   },
   agendar: {
-    es: 'Agendar Rodaje o Sesión | IAN PRODUCTION Chile',
-    en: 'Book a Shoot or Session | IAN PRODUCTION Chile',
+    es: 'Agendar Rodaje o Sesión | IAN PRODUCTION × @shotbydolcee',
+    en: 'Book a Shoot or Session | IAN PRODUCTION × @shotbydolcee',
   },
   contacto: {
-    es: 'Contacto Directo | IAN PRODUCTION — Santiago, Chile',
-    en: 'Contact | IAN PRODUCTION — Santiago, Chile',
+    es: 'Contacto Directo @shotbydolcee | IAN PRODUCTION — Puerto Montt, Chile',
+    en: 'Contact @shotbydolcee | IAN PRODUCTION — Puerto Montt, Chile',
   },
 };
 

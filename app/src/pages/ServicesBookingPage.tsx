@@ -21,7 +21,7 @@ export function ServicesBookingPage({
   const [artistName, setArtistName] = useState('');
   const [contactPhoneOrIg, setContactPhoneOrIg] = useState('');
   const [shootDate, setShootDate] = useState('');
-  const [cityRegion, setCityRegion] = useState('Santiago, RM');
+  const [cityRegion, setCityRegion] = useState('Puerto Montt, Región de Los Lagos');
   const [budgetRange, setBudgetRange] = useState('A definir / Cotizar');
   const [referenceLink, setReferenceLink] = useState('');
   const [notes, setNotes] = useState('');
@@ -196,6 +196,10 @@ export function ServicesBookingPage({
 
             <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 460 }}>
               <div className="ruled-row">
+                <span>BOOKING INSTAGRAM DM</span>
+                <span>{siteConfig.brand.igHandle.toUpperCase()}</span>
+              </div>
+              <div className="ruled-row">
                 <span>{lang === 'es' ? 'WHATSAPP BOOKING' : 'WHATSAPP BOOKING'}</span>
                 <span>{siteConfig.contact.whatsappDisplay}</span>
               </div>
@@ -205,7 +209,7 @@ export function ServicesBookingPage({
               </div>
               <div className="ruled-row">
                 <span>{lang === 'es' ? 'COBERTURA' : 'COVERAGE'}</span>
-                <span>SANTIAGO · V REGIÓN · TODO CHILE</span>
+                <span>PUERTO MONTT · LOS LAGOS · SANTIAGO · CHILE</span>
               </div>
             </div>
           </div>
@@ -285,11 +289,11 @@ export function ServicesBookingPage({
                   value={cityRegion}
                   onChange={(e) => setCityRegion(e.target.value)}
                 >
+                  <option value="Puerto Montt, Región de Los Lagos">Puerto Montt, Región de Los Lagos</option>
+                  <option value="Sur de Chile (Osorno / Valdivia / Chiloé)">Sur de Chile (Osorno / Valdivia / Chiloé)</option>
                   <option value="Santiago, RM">Santiago, RM</option>
                   <option value="Valparaíso / Viña del Mar">Valparaíso / Viña del Mar</option>
-                  <option value="Concepción / Sur">Concepción / Sur de Chile</option>
-                  <option value="Norte / Atacama">Norte / Atacama</option>
-                  <option value="Estudio Cerrado">Estudio Cerrado</option>
+                  <option value="Giras / Otro lugar de Chile">Giras / Otro lugar de Chile</option>
                 </select>
               </div>
             </div>
@@ -349,6 +353,16 @@ export function ServicesBookingPage({
               <button type="submit" className="cta-solid" data-hover-text="WHATSAPP">
                 {lang === 'es' ? 'ENVIAR AGENDAMIENTO POR WHATSAPP →' : 'SEND BOOKING VIA WHATSAPP →'}
               </button>
+
+              <a
+                className="cta-outline"
+                data-hover-text="DM IG"
+                href={siteConfig.contact.instagramDmUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {lang === 'es' ? 'DM @SHOTBYDOLCEE' : 'DM @SHOTBYDOLCEE'}
+              </a>
 
               <a
                 className="cta-outline"

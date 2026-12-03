@@ -1,13 +1,9 @@
 /**
  * ============================================================================
- * CONFIGURACIÓN MAESTRA DE IAN PRODUCTION
+ * CONFIGURACIÓN MAESTRA DE IAN PRODUCTION × SHOTBYDOLCEE
  * ============================================================================
- * Edita este único archivo cuando tengas los datos reales:
- *  - Nombre o alias del director / estudio
- *  - Correo de contacto y cotizaciones
- *  - Número de WhatsApp (solo dígitos con código país, ej: 56912345678)
- *  - Links oficiales de Instagram, YouTube, TikTok, Vimeo, Spotify, etc.
- *  - URL de formulario/webhook (Formspree, Make, Supabase, etc.) si se agrega
+ * Integrado con los canales públicos reales de @shotbydolcee (CEO: @nene.dolcee).
+ * Edita este archivo cuando quieras agregar correo propio o número de WhatsApp real.
  * ============================================================================
  */
 
@@ -29,11 +25,14 @@ export const siteConfig = {
     monogram: 'IAN',
     wordmark: 'PRODUCTION',
     fullName: 'IAN PRODUCTION',
-    directorName: 'Ian', // Actualizar con nombre completo / alias artístico real
-    roleEs: 'Director Audiovisual & Fotógrafo Urbano',
-    roleEn: 'Music Video Director & Urban Photographer',
+    collective: 'SHOTBYDOLCEE',
+    directorName: 'Ian (ShotByDolcee)',
+    ceoHandle: '@nene.dolcee',
+    igHandle: '@shotbydolcee',
+    roleEs: 'Photography & Visual Production · Artist-Focused Visuals',
+    roleEn: 'Photography & Visual Production · Artist-Focused Visuals',
     country: 'Chile',
-    city: 'Santiago, Chile',
+    city: 'Puerto Montt, Región de Los Lagos — Chile',
     yearFounded: '2026',
   },
 
@@ -44,30 +43,29 @@ export const siteConfig = {
   },
 
   contact: {
-    // Reemplazar con los correos oficiales de IAN PRODUCTION
-    primaryEmail: 'contacto@ianproduction.cl',
-    bookingEmail: 'booking@ianproduction.cl',
-    // Formato internacional sin "+" ni espacios para enlaces wa.me/
+    // Reemplazar cuando tengan correo comercial propio y WhatsApp definitivo
+    primaryEmail: 'booking@shotbydolcee.cl',
+    bookingEmail: 'booking@shotbydolcee.cl',
     whatsappNumber: '56900000000',
     whatsappDisplay: '+56 9 0000 0000',
-    // Opcional: pegar URL de Formspree / Make / n8n / API propia para guardar reservas automático
+    instagramDmUrl: 'https://www.instagram.com/shotbydolcee',
     bookingWebhookUrl: '',
-    responseSlaEs: 'RESPUESTA Y PRESUPUESTO EN MENOS DE 24H',
-    responseSlaEn: 'BUDGET & SHOOT PLAN WITHIN 24H',
+    responseSlaEs: 'BOOKING DIRECTO POR WHATSAPP, CORREO O DM @SHOTBYDOLCEE',
+    responseSlaEn: 'DIRECT BOOKING VIA WHATSAPP, EMAIL OR DM @SHOTBYDOLCEE',
   },
 
   locations: [
     {
-      regionLabel: '// SANTIAGO, CHILE',
-      detail: 'ESTUDIO CENTRAL & SCOUTING EN TODA LA REGIÓN METROPOLITANA',
+      regionLabel: '// PUERTO MONTT, LOS LAGOS',
+      detail: 'BASE CENTRAL · A.V.N. SESSION · COSTANERA & SUR DE CHILE',
     },
     {
-      regionLabel: '// VALPARAÍSO & V REGIÓN',
-      detail: 'CERROS, PUERTO, COSTA Y LOCACIONES HISTÓRICAS',
+      regionLabel: '// SANTIAGO & V REGIÓN',
+      detail: 'VIDEOCLIPS, ESTUDIOS Y SCOUTING EN RM & VALPARAÍSO',
     },
     {
-      regionLabel: '// NORTE & SUR DE CHILE',
-      detail: 'ATACAMA, DESIERTO, CORDILLERA Y COBERTURA DE GIRAS',
+      regionLabel: '// COBERTURA TODO CHILE',
+      detail: 'SHOWS EN VIVO, FESTIVALES, FREESTYLE & GIRAS URBANAS',
     },
   ] as StudioLocationInfo[],
 
@@ -75,41 +73,53 @@ export const siteConfig = {
     {
       id: 'instagram',
       index: '[01]',
-      label: 'INSTAGRAM',
-      handle: '@ianproduction.cl',
-      url: 'https://instagram.com/',
+      label: 'INSTAGRAM // @SHOTBYDOLCEE',
+      handle: '@shotbydolcee',
+      url: 'https://www.instagram.com/shotbydolcee',
     },
     {
       id: 'youtube',
       index: '[02]',
-      label: 'YOUTUBE',
-      handle: 'IAN PRODUCTION',
-      url: 'https://youtube.com/',
+      label: 'YOUTUBE // @SHOTBYDOLCEE',
+      handle: '@shotbydolcee',
+      url: 'https://www.youtube.com/@shotbydolcee',
     },
     {
       id: 'tiktok',
       index: '[03]',
-      label: 'TIKTOK',
-      handle: '@ianproduction.cl',
-      url: 'https://tiktok.com/',
+      label: 'TIKTOK // @SHOT.BY.DOLCEE',
+      handle: '@shot.by.dolcee',
+      url: 'https://www.tiktok.com/@shot.by.dolcee',
     },
     {
-      id: 'vimeo',
+      id: 'ceo',
       index: '[04]',
-      label: 'VIMEO / REEL',
-      handle: 'ianproduction',
-      url: 'https://vimeo.com/',
+      label: 'CEO // @NENE.DOLCEE',
+      handle: '@nene.dolcee',
+      url: 'https://www.instagram.com/nene.dolcee',
     },
   ] as SocialChannel[],
 
-  // Placeholder de artistas / sellos con los que trabaja o apunta a trabajar (fácil de editar)
+  // Artistas, sesiones y proyectos reales documentados en @shotbydolcee
   featuredCredits: [
-    'ESCENA URBANA RM',
-    'TRAP CHILENO',
-    'REGGAETÓN & NEO-PERREO',
-    'LIVE SESSIONS',
-    'SELLOS INDEPENDIENTES',
-    'COVER ART EDITORIAL',
+    'A.V.N. SESSION',
+    '@moby.og',
+    '@theyoungerreaese88',
+    'DEVIL KUSH',
+    'LASANTAKATALINA',
+    'ERVIN',
+    'RASLOW',
+    'WWWCRIZO',
+    'HAINE',
+    'BIG YEFF',
+    '04MELANCOLIKO',
+    'HAMLIT SHORTY',
+    '@blackblesess',
+    '@tomyydior',
+    '@livvngflex8',
+    '@wizard_bash',
+    'BANDERAP',
+    '@danielasotomakeup',
   ],
 } as const;
 

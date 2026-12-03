@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import Lenis from 'lenis';
 import { BracketButton } from '../components/BracketButton';
 import { ExpandTileIcon, FullScreenIcon, GalleryGridIcon } from '../components/Icons';
+import { PortfolioImage } from '../components/PortfolioImage';
 import { ThreeBackdropCanvas } from '../components/ThreeBackdropCanvas';
 import type { LanguageCode, PortfolioItem, RouteKey } from '../types';
 import { withBase } from '../utils/paths';
@@ -282,7 +283,7 @@ export function LocationsShowcasePage({
                 {item.kind === 'video' ? `▶ ${item.duration ?? 'REEL'}` : 'FOTO'}
               </span>
               <div className="bento-tile__media">
-                <img src={withBase(item.image)} alt={`${item.title} — ${item.artistOrClient}`} loading="lazy" />
+                <PortfolioImage item={item} loading="lazy" />
               </div>
               <div className="bento-tile__scrim">
                 <div style={{ fontSize: 10, fontWeight: 700, alignSelf: 'flex-end', opacity: 0.88 }}>
@@ -396,7 +397,7 @@ export function LocationsShowcasePage({
                     }
                   }}
                 >
-                  <img src={withBase(slide.item.image)} alt={slide.item.title} loading="eager" />
+                  <PortfolioImage item={slide.item} loading="eager" />
                   {slide.item.kind === 'video' && <span className="filmstrip-slide__badge">▶ VIDEO</span>}
                 </button>
               );
@@ -416,7 +417,7 @@ export function LocationsShowcasePage({
                   data-hover-text={slide.item.kind === 'video' ? 'PLAY REEL' : 'ABRIR'}
                   onClick={() => onOpenLightbox(filteredItems, safeActiveIndex)}
                 >
-                  <img src={withBase(slide.item.image)} alt={slide.item.title} />
+                  <PortfolioImage item={slide.item} loading="eager" />
                   <div className="filmstrip-center-meta">
                     <span className={slide.item.kind === 'video' ? 'filmstrip-center-tag' : ''}>
                       {slide.item.kind === 'video' ? `▶ ${slide.item.duration ?? 'VIDEO'}` : 'FOTO'}
@@ -447,7 +448,7 @@ export function LocationsShowcasePage({
                     }
                   }}
                 >
-                  <img src={withBase(slide.item.image)} alt={slide.item.title} loading="eager" />
+                  <PortfolioImage item={slide.item} loading="eager" />
                   {slide.item.kind === 'video' && <span className="filmstrip-slide__badge">▶ VIDEO</span>}
                 </button>
               );

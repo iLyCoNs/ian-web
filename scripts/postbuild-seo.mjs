@@ -8,9 +8,9 @@ const baseUrl = 'https://ilycons.github.io/ian-web';
 const routes = [
   {
     slug: '',
-    title: 'IAN PRODUCTION — Videoclips & Fotografía Urbana en Chile',
+    title: 'IAN PRODUCTION × ShotByDolcee — Videoclips & Fotografía Urbana en Chile',
     description:
-      'Productora audiovisual y estudio de fotografía especializado en el género urbano en Chile. Dirección de videoclips 4K, cover arts, sesiones editoriales, locaciones y agendamientos en Santiago y regiones.',
+      'Photography & Visual Production (@shotbydolcee). Videoclips 4K, A.V.N. Session, fotografía urbana, cover arts y agendamientos desde Puerto Montt y Los Lagos para todo Chile.',
     priority: '1.0',
   },
   {

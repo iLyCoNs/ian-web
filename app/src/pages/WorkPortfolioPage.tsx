@@ -122,7 +122,11 @@ export function WorkPortfolioPage({
                 {item.artistOrClient} · {item.locationRegion.toUpperCase()}
               </span>
               <span className={`work-card__type-chip ${item.kind === 'video' ? 'is-video' : ''}`}>
-                {item.kind === 'video' ? `▶ ${item.duration ?? 'REEL'} · VIDEO` : 'FOTOGRAFÍA'}
+                {item.kind === 'video'
+                  ? item.embedUrl
+                    ? `▶ ${item.duration ?? 'VIDEO'} · YOUTUBE`
+                    : `▶ ${item.duration ?? 'REEL'} · VIDEO`
+                  : 'FOTOGRAFÍA'}
               </span>
             </div>
           </button>

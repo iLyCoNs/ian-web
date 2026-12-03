@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { LanguageCode, PortfolioItem } from '../types';
-import { withBase } from '../utils/paths';
+import { PortfolioImage } from './PortfolioImage';
 
 interface CinemaPreviewPlayerProps {
   item: PortfolioItem;
@@ -12,19 +12,18 @@ export function CinemaPreviewPlayer({ item, mode, lang }: CinemaPreviewPlayerPro
   const [frameTick, setFrameTick] = useState(0);
 
   useEffect(() => {
-    if (item.kind !== 'video' || item.videoUrl || item.embedUrl) return;
+    if (item.kind !== 'video' || item.videoUrl || (item.embedUrl && mode === 'lightbox')) return;
     const id = window.setInterval(() => {
       setFrameTick((prev) => (prev + 1) % 240);
     }, 125);
     return () => window.clearInterval(id);
-  }, [item.embedUrl, item.kind, item.videoUrl]);
+  }, [item.embedUrl, item.kind, item.videoUrl, mode]);
 
-  // 1. Archivo MP4 real conectado
+  // 1. Archivo MP4 directo conectado
   if (item.kind === 'video' && item.videoUrl) {
     return (
       <video
-        src={item.videoUrl.startsWith('http') ? item.videoUrl : withBase(item.videoUrl)}
-        poster={withBase(item.image)}
+        src={item.videoUrl}
         autoPlay
         loop
         muted={mode === 'card'}
@@ -35,19 +34,19 @@ export function CinemaPreviewPlayer({ item, mode, lang }: CinemaPreviewPlayerPro
     );
   }
 
-  // 2. Embed real de YouTube / Vimeo en Lightbox
+  // 2. Video real publicado en YouTube (@shotbydolcee) dentro del Lightbox
   if (item.kind === 'video' && item.embedUrl && mode === 'lightbox') {
     return (
       <iframe
         src={item.embedUrl}
         title={item.title}
-        allow="autoplay; fullscreen; picture-in-picture"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
       />
     );
   }
 
-  // 3. Fotografía o Reel Demo animado (listo para reemplazar MP4 / YouTube)
+  // 3. Fotografía o Card / Reel preview con fallback seguro
   const panOffset = item.kind === 'video' ? Math.sin(frameTick * 0.08) * 1.4 : 0;
   const scale = item.kind === 'video' ? 1.04 + Math.cos(frameTick * 0.06) * 0.015 : 1;
   const seconds = String(Math.floor(frameTick / 8) % 60).padStart(2, '0');
@@ -55,9 +54,8 @@ export function CinemaPreviewPlayer({ item, mode, lang }: CinemaPreviewPlayerPro
 
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
-      <img
-        src={withBase(item.image)}
-        alt={`${item.title} — ${item.artistOrClient}`}
+      <PortfolioImage
+        item={item}
         loading={mode === 'card' ? 'lazy' : 'eager'}
         style={{
           width: '100%',
@@ -106,10 +104,12 @@ export function CinemaPreviewPlayer({ item, mode, lang }: CinemaPreviewPlayerPro
                 opacity: frameTick % 8 < 4 ? 1 : 0.35,
               }}
             />
-            <span>REC · 00:00:{seconds}:{sub}</span>
+            <span>
+              {item.embedUrl ? `YT · ${item.duration ?? 'REC'}` : `REC · 00:00:${seconds}:${sub}`}
+            </span>
           </div>
 
-          {mode === 'lightbox' && (
+          {mode === 'lightbox' && !item.embedUrl && (
             <div
               style={{
                 position: 'absolute',
@@ -124,9 +124,13 @@ export function CinemaPreviewPlayer({ item, mode, lang }: CinemaPreviewPlayerPro
                 letterSpacing: '0.02em',
               }}
             >
-              {lang === 'es'
-                ? '[ PREVIEW REEL · LISTO PARA CONECTAR YOUTUBE / VIMEO / MP4 ]'
-                : '[ REEL PREVIEW · READY TO LINK YOUTUBE / VIMEO / MP4 ]'}
+              {item.externalPostUrl
+                ? lang === 'es'
+                  ? '[ REEL EN INSTAGRAM @SHOTBYDOLCEE · ABRIR ENLACE ABAJO ]'
+                  : '[ INSTAGRAM REEL @SHOTBYDOLCEE · OPEN LINK BELOW ]'
+                : lang === 'es'
+                ? '[ PREVIEW REEL · LISTO PARA CONECTAR YOUTUBE / MP4 ]'
+                : '[ REEL PREVIEW · READY TO LINK YOUTUBE / MP4 ]'}
             </div>
           )}
         </div>

@@ -1,6 +1,6 @@
-# IAN PRODUCTION — Plataforma Web (Videoclips & Fotografía Urbana en Chile)
+# IAN PRODUCTION × @shotbydolcee — Plataforma Web (Videoclips & Fotografía Urbana en Chile)
 
-Plataforma audiovisual y portafolio interactivo de **IAN PRODUCTION**, diseñada para mostrar videoclips, visualizers, sesiones fotográficas editoriales, scouting de locaciones en Chile y gestión directa de agendamientos.
+Plataforma audiovisual y portafolio oficial de **IAN PRODUCTION / ShotByDolcee** (`@shotbydolcee`, CEO `@nene.dolcee`), con base en **Puerto Montt, Región de Los Lagos** y cobertura en todo Chile. Integra las sesiones reales de **A.V.N. SESSION**, videoclips en YouTube, series fotográficas urbanas y sistema interactivo de agendamientos.
 
 Sitio público en GitHub Pages: `https://ilycons.github.io/ian-web/`
 

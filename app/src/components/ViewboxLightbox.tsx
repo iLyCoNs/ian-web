@@ -86,11 +86,33 @@ export function ViewboxLightbox({
               {lang === 'es' ? item.descriptionEs : item.descriptionEn}
             </div>
           </div>
-          <div style={{ textAlign: 'right', fontSize: 11, opacity: 0.85 }}>
+          <div style={{ textAlign: 'right', fontSize: 11, opacity: 0.9, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
             <div>{item.formatTag}</div>
             <div>
               {item.locationRegion.toUpperCase()}, CHILE · {item.cameraSpec}
             </div>
+            {item.externalPostUrl && (
+              <a
+                href={item.externalPostUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-brackets=""
+                data-hover-text="OPEN"
+                style={{ color: '#3ffbbf', fontWeight: 700 }}
+              >
+                <span className="bracket-mark">[</span>
+                <span className="bracket-label">
+                  {item.embedUrl
+                    ? lang === 'es'
+                      ? 'VER EN YOUTUBE'
+                      : 'WATCH ON YOUTUBE'
+                    : lang === 'es'
+                    ? 'VER ORIGINAL EN IG'
+                    : 'VIEW ON INSTAGRAM'}
+                </span>
+                <span className="bracket-mark">]</span>
+              </a>
+            )}
           </div>
         </div>
       </div>

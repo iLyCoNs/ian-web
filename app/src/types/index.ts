@@ -19,14 +19,14 @@ export interface PortfolioItem {
   artistOrClient: string;
   kind: MediaKind;
   category: 'Videoclips' | 'Fotografía' | 'Locaciones';
-  locationRegion: 'Santiago' | 'Valparaíso' | 'Norte' | 'Estudio';
+  locationRegion: 'Puerto Montt' | 'Santiago' | 'Valparaíso' | 'Estudio' | 'Sur de Chile';
   year: string;
+  /** Imagen local garantizada (usada también por el shader Three.js sin CORS) */
   image: string;
-  /**
-   * Cuando tengas tus archivos reales MP4 o enlaces de YouTube/Vimeo:
-   * - Pon una ruta local (ej: 'media/clip-01.mp4') en `videoUrl`, O
-   * - Pon la URL embed en `embedUrl` (ej: 'https://www.youtube.com/embed/ID_VIDEO')
-   */
+  /** Miniatura externa oficial (ej. i.ytimg.com) con fallback automático a `image` */
+  thumbnailUrl?: string;
+  /** Enlace oficial del post/reel en Instagram o video en YouTube */
+  externalPostUrl?: string;
   videoUrl?: string;
   embedUrl?: string;
   duration?: string;

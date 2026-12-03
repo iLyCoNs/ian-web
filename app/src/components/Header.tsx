@@ -4,6 +4,7 @@ import type { LanguageCode, RouteKey } from '../types';
 import { routeToUrl } from '../utils/paths';
 import { BracketButton } from './BracketButton';
 import { IanLogo } from './IanLogo';
+import { SbdEmblem } from './SbdEmblem';
 
 interface HeaderProps {
   currentRoute: RouteKey;
@@ -77,6 +78,7 @@ export function Header({
           data-hover-text="HOME"
           onClick={(e) => handleLink(e, 'home')}
         >
+          <SbdEmblem size={34} className="site-header__sbd-badge" />
           <IanLogo />
         </a>
 

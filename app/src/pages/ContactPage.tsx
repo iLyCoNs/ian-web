@@ -1,4 +1,5 @@
 import { BracketButton } from '../components/BracketButton';
+import { SbdEmblem } from '../components/SbdEmblem';
 import { buildWhatsappUrl, siteConfig } from '../config/siteConfig';
 import type { LanguageCode, RouteKey } from '../types';
 
@@ -9,12 +10,11 @@ interface ContactPageProps {
 
 export function ContactPage({ lang, onNavigate }: ContactPageProps) {
   const whatsappQuickUrl = buildWhatsappUrl(
-    `Hola ${siteConfig.brand.fullName}, quiero cotizar un proyecto de foto/video.`
+    `Hola ${siteConfig.brand.fullName} (@shotbydolcee), quiero cotizar un proyecto de foto/video.`
   );
 
   return (
     <main className="lava-page">
-      {/* Exact animated crimson-magenta lava backdrop + crosshair intersection pins */}
       <div className="lava-bg" aria-hidden="true">
         <div className="lava-blob lava-blob--1" />
         <div className="lava-blob lava-blob--2" />
@@ -42,26 +42,24 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
         </div>
       </div>
 
-      {/* Mid Grid: Producer statement left + Numbered Socials & White Mail Bars right */}
+      {/* Mid Grid */}
       <div className="contact-content" style={{ marginTop: 28 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 460 }}>
           <div className="typography-sub-heading-uppercase" style={{ fontSize: 13 }}>
-            {lang === 'es' ? 'HABLA DIRECTO CON DIRECCIÓN' : 'TALK DIRECTLY TO THE DIRECTOR'}
+            {siteConfig.brand.fullName} × @{siteConfig.brand.collective}
             <br />
-            {lang === 'es'
-              ? 'CADA PROYECTO ES ATENDIDO CON '
-              : 'EVERY SHOOT HANDLED WITH '}
+            {lang === 'es' ? 'VISUALES ENFOCADOS EN EL ' : 'ARTIST-FOCUSED '}
             <span className="typography-body-light">
-              {lang === 'es' ? 'DIRECCIÓN CREATIVA REAL' : 'EXECUTIVE CREATIVE DIRECTION'}
+              {lang === 'es' ? 'ARTISTA URBANO' : 'VISUAL PRODUCTION'}
             </span>
           </div>
 
           <div className="typography-sub-heading-uppercase" style={{ fontSize: 13 }}>
             {lang === 'es' ? siteConfig.contact.responseSlaEs : siteConfig.contact.responseSlaEn}
             <br />
-            {lang === 'es' ? 'ASESORÍA EN LOCACIÓN Y EQUIPO ' : 'LOCATION & GEAR GUIDANCE '}
+            {lang === 'es' ? 'PUERTO MONTT · SANTIAGO · ' : 'PUERTO MONTT · SANTIAGO · '}
             <span className="typography-body-light">
-              {lang === 'es' ? 'DESDE EL DÍA UNO' : 'FROM DAY ONE'}
+              {lang === 'es' ? 'TODO CHILE' : 'ALL OF CHILE'}
             </span>
           </div>
 
@@ -90,6 +88,17 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
           ))}
 
           <a
+            href={siteConfig.contact.instagramDmUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-email-bar"
+            data-hover-text="DM IG"
+          >
+            <span>■ BOOKING IN DM // @shotbydolcee</span>
+            <span>→</span>
+          </a>
+
+          <a
             href={`mailto:${siteConfig.contact.primaryEmail}`}
             className="contact-email-bar"
             data-hover-text="MAIL"
@@ -111,10 +120,13 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
         </div>
       </div>
 
-      {/* Bottom mint-green ® badge + giant mint-green H1 matching reference */}
+      {/* Bottom SBD emblem + mint ® badge + mint-green H1 */}
       <div className="contact-bottom">
-        <div className="contact-mint-r" aria-hidden="true">
-          R
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <SbdEmblem size={44} />
+          <div className="contact-mint-r" aria-hidden="true">
+            R
+          </div>
         </div>
 
         <h1 className="typography-heading-bold contact-hero-mint">
